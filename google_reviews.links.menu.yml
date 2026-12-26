@@ -1,0 +1,13 @@
+google_reviews.settings:
+  title: 'Google Reviews'
+  description: 'Paste Google reviews, optional API sync, and display settings.'
+  route_name: google_reviews.settings
+  parent: system.admin_config_services
+  weight: 40
+
+google_reviews.collection:
+  title: 'Google reviews'
+  description: 'Cached Google Place reviews.'
+  route_name: entity.google_review.collection
+  parent: system.admin_content
+  weight: 50

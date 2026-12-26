@@ -1,0 +1,111 @@
+{#
+/**
+ * @file
+ * Carousel of Google Place reviews.
+ *
+ * Available variables:
+ * - reviews: list of review arrays (author, text, stars, rating_label, …)
+ * - rating: place average rating
+ * - user_ratings_total: total reviews on Google
+ * - total_label: pluralized total label
+ * - show_link: whether to render the Google reviews link
+ * - link_url / link_text: link to all reviews
+ * - show_average_rating: whether to render the place average rating
+ * - show_average_rating_stars: whether to render stars for the average rating
+ * - show_review_rating_stars: whether to render stars for each review
+ *
+ * Reviews stay visible text. They are not marked up as Schema.org Review:
+ * Google does not show stars for a business reviewing itself, and a second
+ * ProfessionalService duplicated the company JSON-LD in the page template.
+ */
+#}
+{% if reviews %}
+  {% if css_url %}
+    <noscript><link rel="stylesheet" href="{{ css_url }}"></noscript>
+  {% endif %}
+  <div class="google-reviews-carousel" role="region" aria-label="{{ 'Google reviews'|t }}" aria-roledescription="carousel">
+    {% if rating_label or total_label or show_link %}
+      <div class="google-reviews-carousel__meta">
+        {% if show_average_rating and rating_label %}
+          <div class="google-reviews-carousel__summary" aria-label="{{ 'Average rating @rating out of 5'|t({'@rating': rating_label}) }}">
+            {% if show_average_rating_stars %}
+              <span class="google-reviews-carousel__stars google-reviews-carousel__stars--summary" aria-hidden="true">
+                {% for star in rating_stars %}
+                  <span class="google-reviews-carousel__star google-reviews-carousel__star--{{ star }}">★</span>
+                {% endfor %}
+              </span>
+            {% endif %}
+            <span class="google-reviews-carousel__rating">{{ '@rating out of 5'|t({'@rating': rating_label}) }}</span>
+          </div>
+        {% endif %}
+        {% if total_label %}
+          {% if show_link and link_url %}
+            <a class="google-reviews-carousel__total" href="{{ link_url }}" target="_blank" rel="noopener noreferrer">{{ total_label }}</a>
+          {% else %}
+            <span class="google-reviews-carousel__total">{{ total_label }}</span>
+          {% endif %}
+        {% elseif show_link and link_url %}
+          <a class="google-reviews-carousel__total" href="{{ link_url }}" target="_blank" rel="noopener noreferrer">{{ link_text }}</a>
+        {% endif %}
+        {% if show_link and link_url and total_label %}
+          <a class="google-reviews-carousel__all" href="{{ link_url }}" target="_blank" rel="noopener noreferrer">{{ link_text }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    <div class="google-reviews-carousel__viewport">
+      <div class="google-reviews-carousel__track">
+        {% for review in reviews %}
+          <article class="google-reviews-carousel__slide">
+            {# Rating as visible-to-AT text: a generic div must not carry aria-label. #}
+            {% if show_review_rating_stars %}
+              <div class="google-reviews-carousel__stars">
+                <span class="visually-hidden">{{ '@rating out of 5'|t({'@rating': review.rating_label}) }}</span>
+                {% for star in review.stars %}
+                  <span class="google-reviews-carousel__star google-reviews-carousel__star--{{ star }}" aria-hidden="true">★</span>
+                {% endfor %}
+              </div>
+            {% else %}
+              <span class="visually-hidden">{{ '@rating out of 5'|t({'@rating': review.rating_label}) }}</span>
+            {% endif %}
+            {% if review.text %}
+              <div class="google-reviews-carousel__body">
+                <p class="google-reviews-carousel__text is-clamped">{{ review.text }}</p>
+                <button
+                  type="button"
+                  class="google-reviews-carousel__toggle"
+                  hidden
+                  aria-expanded="false"
+                  data-label-more="{{ 'Show more'|t }}"
+                  data-label-less="{{ 'Show less'|t }}"
+                >{{ 'Show more'|t }}</button>
+                {% if review.translated %}
+                  <p class="google-reviews-carousel__translated">{{ 'Translated by Google'|t }}</p>
+                {% endif %}
+              </div>
+            {% endif %}
+            <footer class="google-reviews-carousel__footer">
+              <span class="google-reviews-carousel__author">{{ review.author }}</span>
+              {% if review.date_published %}
+                <time class="google-reviews-carousel__time" datetime="{{ review.date_published }}">{{ review.date_label }}</time>
+              {% endif %}
+              {% if review.relative_time %}
+                <span class="google-reviews-carousel__time">{{ review.relative_time }}</span>
+              {% endif %}
+            </footer>
+          </article>
+        {% endfor %}
+      </div>
+    </div>
+
+    {% if reviews|length > 1 %}
+      <button type="button" class="google-reviews-carousel__nav google-reviews-carousel__nav--prev" aria-label="{{ 'Previous review'|t }}">
+        <span class="google-reviews-carousel__nav-icon" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="google-reviews-carousel__nav google-reviews-carousel__nav--next" aria-label="{{ 'Next review'|t }}">
+        <span class="google-reviews-carousel__nav-icon" aria-hidden="true"></span>
+      </button>
+      <div class="google-reviews-carousel__dots" role="group" aria-label="{{ 'Reviews'|t }}"></div>
+    {% endif %}
+  </div>
+{% endif %}

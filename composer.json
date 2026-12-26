@@ -1,0 +1,10 @@
+{
+    "name": "steus/google_reviews",
+    "description": "Imports Google Place reviews by paste or optional API sync, and displays them in a carousel block.",
+    "type": "drupal-custom-module",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.3",
+        "drupal/core": "^10 || ^11"
+    }
+}

@@ -1,0 +1,58 @@
+google_reviews.settings:
+  type: config_object
+  label: 'Google Reviews settings'
+  mapping:
+    api_key:
+      type: string
+      label: 'Google API key'
+    place_id:
+      type: string
+      label: 'Google Place ID'
+    maps_url_or_cid:
+      type: string
+      label: 'Maps URL or CID (unused alternative)'
+    api_endpoint:
+      type: string
+      label: 'Place Details API endpoint'
+    refresh_days:
+      type: integer
+      label: 'Refresh interval in days'
+    minimum_rating:
+      type: float
+      label: 'Minimum review rating'
+    max_reviews:
+      type: integer
+      label: 'Max reviews to store'
+    only_with_comments:
+      type: boolean
+      label: 'Show only reviews with comments'
+    show_average_rating:
+      type: boolean
+      label: 'Show overall rating'
+    show_average_rating_stars:
+      type: boolean
+      label: 'Show overall rating stars'
+    show_review_rating_stars:
+      type: boolean
+      label: 'Show review rating stars'
+    show_reviews_link:
+      type: boolean
+      label: 'Show link to all Google reviews'
+    reviews_link_url:
+      type: string
+      label: 'Custom reviews page URL'
+    reviews_link_text:
+      type: label
+      label: 'Reviews link text'
+    schema_enabled:
+      type: boolean
+      label: 'Output Schema.org JSON-LD for reviews'
+    schema_type:
+      type: string
+      label: 'Schema.org type of the reviewed business'
+    schema_name:
+      type: string
+      label: 'Business name in Schema.org markup'
+    schema_id:
+      type: string
+      label: 'Schema.org @id of the business'

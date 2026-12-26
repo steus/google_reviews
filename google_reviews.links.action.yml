@@ -1,0 +1,5 @@
+google_reviews.settings_from_list:
+  route_name: google_reviews.settings
+  title: 'Settings & import'
+  appears_on:
+    - entity.google_review.collection

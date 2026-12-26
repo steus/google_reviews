@@ -1,0 +1,238 @@
+# Russian translation for the Google Reviews module.
+msgid ""
+msgstr ""
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Google Reviews"
+msgstr "Отзывы Google"
+
+msgid "Google reviews"
+msgstr "Отзывы в Google"
+
+msgid "Google reviews carousel"
+msgstr "Карусель отзывов Google"
+
+msgid "Show more"
+msgstr "Показать ещё"
+
+msgid "Show less"
+msgstr "Свернуть"
+
+msgid "Previous review"
+msgstr "Предыдущий отзыв"
+
+msgid "Next review"
+msgstr "Следующий отзыв"
+
+msgid "Reviews"
+msgstr "Отзывы"
+
+msgid "Review @num of @total"
+msgstr "Отзыв @num из @total"
+
+msgid "@rating out of 5"
+msgstr "@rating из 5"
+
+msgid "Average rating @rating out of 5"
+msgstr "Средняя оценка @rating из 5"
+
+msgid "Translated by Google"
+msgstr "Переведено Google"
+
+msgid "Show overall rating"
+msgstr "Показывать общий рейтинг"
+
+msgid "Show the place average rating above the carousel."
+msgstr "Показывать средний рейтинг места над каруселью."
+
+msgid "Show overall rating stars"
+msgstr "Показывать звёздочки общего рейтинга"
+
+msgid "Show star icons next to the overall rating."
+msgstr "Показывать звёздочки рядом с общим рейтингом."
+
+msgid "Show review rating stars"
+msgstr "Показывать рейтинг комментария со звёздочками"
+
+msgid "Show star icons for each review in the carousel."
+msgstr "Показывать звёздочки рейтинга у каждого отзыва в карусели."
+
+msgid "Show only reviews with comments"
+msgstr "Показывать только отзывы с комментариями"
+
+msgid "Hide star ratings that have no review text."
+msgstr "Оценки без текста отзыва не показывать."
+
+msgid "1 Google review"
+msgid_plural "@count Google reviews"
+msgstr[0] "@count отзыв в Google"
+msgstr[1] "@count отзыва в Google"
+msgstr[2] "@count отзывов в Google"
+
+msgid "Current data"
+msgstr "Текущие данные"
+
+msgid "Average rating: @rating"
+msgstr "Средний рейтинг: @rating"
+
+msgid "Total Google reviews: @count"
+msgstr "Всего отзывов на Google: @count"
+
+msgid "Last import: @time"
+msgstr "Последний импорт: @time"
+
+msgid "Automatic refresh: @status"
+msgstr "Автообновление: @status"
+
+msgid "every @days days, via Google API cron"
+msgstr "каждые @days дн., через cron Google API"
+
+msgid "off. Reviews change only after a new paste import or a manual edit."
+msgstr "выключено. Отзывы меняются только после новой вставки или ручного редактирования."
+
+msgid "n/a"
+msgstr "нет данных"
+
+msgid "never"
+msgstr "ещё не было"
+
+msgid "How to get review data"
+msgstr "Как получить данные отзывов"
+
+msgid "A Google API key is not required. Copy the public data from Google Maps and paste it into the form."
+msgstr "Ключ Google API не нужен. Скопируйте открытые данные с Google Maps и вставьте их в форму."
+
+msgid "Open <a href=\":maps\" target=\"_blank\" rel=\"noopener noreferrer\">Google Maps</a> and search for the business by name and city."
+msgstr "Откройте <a href=\":maps\" target=\"_blank\" rel=\"noopener noreferrer\">Google Maps</a> и найдите компанию по названию и городу."
+
+msgid "Open the business card. Under the name, copy the average rating (for example 4.9) and the number of reviews."
+msgstr "Откройте карточку компании. Под названием скопируйте средний рейтинг (например 4.9) и число отзывов."
+
+msgid "Open the Reviews tab. Copy the page URL from the browser address bar."
+msgstr "Откройте вкладку «Отзывы». Скопируйте адрес страницы из строки браузера."
+
+msgid "Choose up to 5 reviews that have text. For each one copy the author name, star rating, date, and full review text."
+msgstr "Выберите до 5 отзывов с текстом. Для каждого скопируйте имя автора, оценку, дату и полный текст."
+
+msgid "Paste the values into the box below in the same shape as the example. Separate reviews with a line that contains only ---."
+msgstr "Вставьте значения в поле ниже в том же виде, что в примере. Отзывы разделяйте строкой, в которой только ---."
+
+msgid "Click Import pasted data. A new import replaces the reviews currently stored on the site."
+msgstr "Нажмите «Импортировать вставленные данные». Новый импорт заменяет отзывы, которые сейчас хранятся на сайте."
+
+msgid "If needed, edit or hide a review afterwards under Content → Google reviews. Repeat the import when the Google listing should be refreshed."
+msgstr "При необходимости потом отредактируйте или скройте отзыв в разделе Содержимое → Google reviews. Повторите импорт, когда список на Google нужно обновить."
+
+msgid "Stored reviews can be edited or translated afterwards on the <a href=\":list\">Google reviews</a> page. Repeat the import when the Google listing should be refreshed."
+msgstr "Сохранённые отзывы потом можно изменить или перевести на странице <a href=\":list\">Отзывы Google</a>. Повторите импорт, когда список на Google нужно обновить."
+
+msgid "Imported reviews are stored as separate records. Open <a href=\":list\">Google reviews</a> to edit, hide, or translate a review."
+msgstr "Импортированные отзывы хранятся отдельными записями. Откройте <a href=\":list\">Отзывы Google</a>, чтобы изменить, скрыть или перевести отзыв."
+
+msgid "Date can be 2026-10-12 or 12.10.2026. If the date is omitted, paste order is kept. A Places API JSON response can also be pasted if you already have one."
+msgstr "Дата: 2026-10-12 или 12.10.2026. Если даты нет, сохраняется порядок вставки. Если уже есть JSON-ответ Places API, его тоже можно вставить."
+
+msgid "Example"
+msgstr "Пример"
+
+msgid "Pasted review data"
+msgstr "Вставленные данные отзывов"
+
+msgid "Paste the copied reviews here, then click Import pasted data. A new import replaces the previously stored reviews."
+msgstr "Вставьте скопированные отзывы сюда и нажмите «Импортировать вставленные данные». Новый импорт заменяет ранее сохранённые отзывы."
+
+msgid "Import pasted data"
+msgstr "Импортировать вставленные данные"
+
+msgid "Import failed: @message"
+msgstr "Импорт не удался: @message"
+
+msgid "Imported @imported reviews (@deleted removed)."
+msgstr "Импортировано отзывов: @imported (удалено: @deleted)."
+
+msgid "Block link"
+msgstr "Ссылка в блоке"
+
+msgid "Show “all reviews” link"
+msgstr "Показывать ссылку «все отзывы»"
+
+msgid "Custom reviews URL"
+msgstr "Свой URL отзывов"
+
+msgid "Optional. Paste the Google Maps reviews URL here if it was not included in the JSON."
+msgstr "Необязательно. Вставьте сюда URL отзывов Google Maps, если его не было во вставленных данных."
+
+msgid "Link text"
+msgstr "Текст ссылки"
+
+msgid "See all Google reviews"
+msgstr "Все отзывы в Google"
+
+msgid "How many reviews to keep"
+msgstr "Сколько отзывов хранить"
+
+msgid "Max reviews to store"
+msgstr "Максимум отзывов"
+
+msgid "Google Place Details returns at most 5 reviews per request. Sync merges newest and most relevant results, which can yield more unique reviews. Paste import can keep the reviews you choose, up to this limit."
+msgstr "Google Place Details возвращает не больше 5 отзывов за запрос. Синхронизация объединяет самые новые и самые релевантные результаты, поэтому уникальных отзывов может быть больше. Импорт вставкой сохраняет выбранные отзывы в пределах этого лимита."
+
+msgid "Optional: automatic sync with Google API"
+msgstr "Необязательно: автоматическая синхронизация через Google API"
+
+msgid "Use this only if this site has its own Places API key. Leave it empty when reviews are imported by paste."
+msgstr "Используйте только если у этого сайта есть свой ключ Places API. Если отзывы импортируются вставкой, оставьте поля пустыми."
+
+msgid "Google API key"
+msgstr "Ключ Google API"
+
+msgid "How to get a Google API key"
+msgstr "Как получить ключ Google API"
+
+msgid "Open <a href=\":console\" target=\"_blank\" rel=\"noopener noreferrer\">Google Cloud Console</a> and sign in with the Google account that should own the key."
+msgstr "Откройте <a href=\":console\" target=\"_blank\" rel=\"noopener noreferrer\">Google Cloud Console</a> и войдите в аккаунт Google, которому должен принадлежать ключ."
+
+msgid "Create a project or select an existing one."
+msgstr "Создайте проект или выберите существующий."
+
+msgid "Enable billing for that project. Places API requests are not available without billing."
+msgstr "Включите биллинг для этого проекта. Без биллинга запросы Places API недоступны."
+
+msgid "Open the <a href=\":api\" target=\"_blank\" rel=\"noopener noreferrer\">Places API</a> page and click Enable."
+msgstr "Откройте страницу <a href=\":api\" target=\"_blank\" rel=\"noopener noreferrer\">Places API</a> и нажмите Enable."
+
+msgid "Open <a href=\":credentials\" target=\"_blank\" rel=\"noopener noreferrer\">Credentials</a>, click Create credentials → API key, and copy the key."
+msgstr "Откройте <a href=\":credentials\" target=\"_blank\" rel=\"noopener noreferrer\">Credentials</a>, нажмите Create credentials → API key и скопируйте ключ."
+
+msgid "Restrict the key to Places API. If the site server has a fixed IP, also restrict the key to that IP."
+msgstr "Ограничьте ключ только Places API. Если у сервера сайта постоянный IP, ограничьте ключ ещё и этим IP."
+
+msgid "Paste the key into the field below, or put it in settings.php as <code>$settings['@key']</code>."
+msgstr "Вставьте ключ в поле ниже или пропишите его в settings.php как <code>$settings['@key']</code>."
+
+msgid "Google Place ID"
+msgstr "Google Place ID"
+
+msgid "Needed only for API sync. Example: ChIJ…. Find it with the <a href=\":link\">Place ID finder</a> (first specify the Google API key)."
+msgstr "Нужен только для синхронизации по API. Пример: ChIJ…. Найти можно через <a href=\":link\">Place ID finder</a> (сначала укажите ключ Google API)."
+
+msgid "Refresh every (days)"
+msgstr "Обновлять каждые (дней)"
+
+msgid "Used only for automatic API sync. Cron fetches new reviews after this many days, and only when a Google API key and Place ID are set. Paste import does not refresh on a schedule."
+msgstr "Используется только для автоматической синхронизации по API. Cron забирает новые отзывы через указанное число дней и только если заданы ключ Google API и Place ID. Импорт вставкой по расписанию не обновляется."
+
+msgid "Save and sync now"
+msgstr "Сохранить и синхронизировать"
+
+msgid "Save configuration"
+msgstr "Сохранить конфигурацию"
+
+msgid "Settings & import"
+msgstr "Настройки и импорт"
+
+msgid "Paste Google reviews, optional API sync, and display settings."
+msgstr "Вставка отзывов Google, необязательная синхронизация по API и настройки показа."

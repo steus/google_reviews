@@ -1,0 +1,306 @@
+/* Keep the Drupal block label aligned with the centered carousel. */
+.block:has(.google-reviews-carousel) > .block-title,
+.paragraph--type--block:has(.google-reviews-carousel) .block-title {
+  text-align: center;
+  margin: 0 auto 1rem;
+  max-width: 40rem;
+}
+
+.google-reviews-carousel {
+  --gr-clamp-lines: 5;
+  --gr-nav-size: 2.25rem;
+  --gr-nav-gap: 0.75rem;
+  position: relative;
+  max-width: 40rem;
+  /* Room for nav buttons outside the text column. */
+  margin: 0 auto;
+  padding: 0 calc(var(--gr-nav-size) + var(--gr-nav-gap));
+}
+
+.google-reviews-carousel__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: baseline;
+  margin-bottom: 1rem;
+}
+
+.google-reviews-carousel__summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.google-reviews-carousel__rating {
+  font-weight: 600;
+}
+
+.google-reviews-carousel__total,
+.google-reviews-carousel__all {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.google-reviews-carousel__viewport {
+  overflow: hidden;
+  /* Height is set from JS to the active slide so expanded text
+     does not leave a tall empty box on the next slide. */
+  transition: height 0.3s ease;
+}
+
+.google-reviews-carousel__track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 0.45s ease;
+  will-change: transform;
+}
+
+.google-reviews-carousel__slide {
+  flex: 0 0 100%;
+  box-sizing: border-box;
+  padding: 0.25rem 0.25rem 1.5rem;
+}
+
+.google-reviews-carousel__stars {
+  display: flex;
+  gap: 0.15rem;
+  margin-bottom: 0.75rem;
+  color: #f5b301;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.google-reviews-carousel__stars--summary {
+  margin-bottom: 0;
+  font-size: 1rem;
+}
+
+.google-reviews-carousel__star--empty {
+  color: #c9c9c9;
+}
+
+.google-reviews-carousel__star--half {
+  position: relative;
+  color: #c9c9c9;
+}
+
+.google-reviews-carousel__star--half::before {
+  content: '★';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 50%;
+  overflow: hidden;
+  color: #f5b301;
+}
+
+.google-reviews-carousel__body {
+  margin: 0 0 1rem;
+}
+
+.google-reviews-carousel__translated {
+  margin: 0.4rem 0 0;
+  color: #5c5854;
+  font-size: 0.85rem;
+}
+
+.google-reviews-carousel__text {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.55;
+}
+
+.google-reviews-carousel__text.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--gr-clamp-lines);
+  overflow: hidden;
+}
+
+/*
+ * Tara/retara styles every `button` with a thick border + fill.
+ * Reset the "Show more" control to a plain text link in all states.
+ */
+.google-reviews-carousel button.google-reviews-carousel__toggle,
+.google-reviews-carousel button.google-reviews-carousel__toggle:hover,
+.google-reviews-carousel button.google-reviews-carousel__toggle:focus,
+.google-reviews-carousel button.google-reviews-carousel__toggle:focus-visible,
+.google-reviews-carousel button.google-reviews-carousel__toggle:active {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline;
+  margin: 0.35rem 0 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+  opacity: 0.75;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.google-reviews-carousel button.google-reviews-carousel__toggle:hover,
+.google-reviews-carousel button.google-reviews-carousel__toggle:focus-visible {
+  opacity: 1;
+}
+
+.google-reviews-carousel button.google-reviews-carousel__toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.google-reviews-carousel button.google-reviews-carousel__toggle::before,
+.google-reviews-carousel button.google-reviews-carousel__toggle::after {
+  content: none !important;
+  display: none !important;
+}
+
+.google-reviews-carousel__toggle[hidden] {
+  display: none !important;
+}
+
+.google-reviews-carousel__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.google-reviews-carousel__author {
+  font-weight: 600;
+}
+
+.google-reviews-carousel button.google-reviews-carousel__nav,
+.google-reviews-carousel button.google-reviews-carousel__nav:hover,
+.google-reviews-carousel button.google-reviews-carousel__nav:focus,
+.google-reviews-carousel button.google-reviews-carousel__nav:focus-visible,
+.google-reviews-carousel button.google-reviews-carousel__nav:active {
+  appearance: none;
+  -webkit-appearance: none;
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gr-nav-size);
+  height: var(--gr-nav-size);
+  padding: 0 !important;
+  border: 1px solid currentColor !important;
+  border-radius: 999px !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  color: inherit !important;
+  font-size: inherit;
+  line-height: 1;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.google-reviews-carousel button.google-reviews-carousel__nav:hover,
+.google-reviews-carousel button.google-reviews-carousel__nav:focus-visible {
+  background-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.google-reviews-carousel button.google-reviews-carousel__nav:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.google-reviews-carousel button.google-reviews-carousel__nav::before,
+.google-reviews-carousel button.google-reviews-carousel__nav::after {
+  content: none !important;
+  display: none !important;
+}
+
+.google-reviews-carousel__nav--prev {
+  left: 0;
+}
+
+.google-reviews-carousel__nav--next {
+  right: 0;
+}
+
+/* CSS chevrons — optically centered better than ‹ › glyphs. */
+.google-reviews-carousel__nav-icon {
+  display: block;
+  width: 0.42rem;
+  height: 0.42rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  box-sizing: border-box;
+}
+
+.google-reviews-carousel__nav--prev .google-reviews-carousel__nav-icon {
+  transform: translateX(1px) rotate(135deg);
+}
+
+.google-reviews-carousel__nav--next .google-reviews-carousel__nav-icon {
+  transform: translateX(-1px) rotate(-45deg);
+}
+
+.google-reviews-carousel__dots {
+  display: flex;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.google-reviews-carousel__dots button,
+.google-reviews-carousel__dots button:hover,
+.google-reviews-carousel__dots button:focus,
+.google-reviews-carousel__dots button:focus-visible {
+  width: 0.55rem !important;
+  height: 0.55rem !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: currentColor !important;
+  background-color: currentColor !important;
+  color: inherit !important;
+  opacity: 0.3;
+  cursor: pointer;
+  box-shadow: none !important;
+}
+
+.google-reviews-carousel__dots button::before,
+.google-reviews-carousel__dots button::after {
+  content: none !important;
+  display: none !important;
+}
+
+.google-reviews-carousel__dots button.active {
+  opacity: 1;
+}
+
+@media (max-width: 640px) {
+  .google-reviews-carousel {
+    --gr-nav-size: 2rem;
+    --gr-nav-gap: 0.35rem;
+    padding: 0 calc(var(--gr-nav-size) + var(--gr-nav-gap));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .google-reviews-carousel__track,
+  .google-reviews-carousel__viewport,
+  .google-reviews-carousel button.google-reviews-carousel__toggle,
+  .google-reviews-carousel button.google-reviews-carousel__nav {
+    transition: none;
+  }
+}

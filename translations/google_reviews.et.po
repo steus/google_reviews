@@ -1,0 +1,258 @@
+# Estonian translation for the Google Reviews module.
+msgid ""
+msgstr ""
+"Language: et\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Google Reviews"
+msgstr "Google'i arvustused"
+
+msgid "Google reviews"
+msgstr "Google'i arvustused"
+
+msgid "Google reviews carousel"
+msgstr "Google'i arvustuste karussell"
+
+msgid "Show more"
+msgstr "Näita rohkem"
+
+msgid "Show less"
+msgstr "Näita vähem"
+
+msgid "Previous review"
+msgstr "Eelmine arvustus"
+
+msgid "Next review"
+msgstr "Järgmine arvustus"
+
+msgid "Reviews"
+msgstr "Arvustused"
+
+msgid "Review @num of @total"
+msgstr "Arvustus @num / @total"
+
+msgid "@rating out of 5"
+msgstr "@rating 5-st"
+
+msgid "Average rating @rating out of 5"
+msgstr "Keskmine hinne @rating viiest"
+
+msgid "Translated by Google"
+msgstr "Tõlkinud Google"
+
+msgid "Show overall rating"
+msgstr "Näita üldist hinnangut"
+
+msgid "Show the place average rating above the carousel."
+msgstr "Näita koha keskmist hinnet karusselli kohal."
+
+msgid "Show overall rating stars"
+msgstr "Näita üldise hinnangu tärne"
+
+msgid "Show star icons next to the overall rating."
+msgstr "Näita tärne üldise hinnangu kõrval."
+
+msgid "Show review rating stars"
+msgstr "Näita kommentaari hinnangut tärnidega"
+
+msgid "Show star icons for each review in the carousel."
+msgstr "Näita iga arvustuse hinnangu tärne karussellis."
+
+msgid "Show only reviews with comments"
+msgstr "Näita ainult kommentaariga arvustusi"
+
+msgid "Hide star ratings that have no review text."
+msgstr "Peida tärnihinnangud, millel puudub arvustuse tekst."
+
+msgid "Google Place Details returns at most 5 reviews per request. Sync merges newest and most relevant results, which can yield more unique reviews. Paste import can keep the reviews you choose, up to this limit."
+msgstr "Google Place Details tagastab kuni 5 arvustust päringu kohta. Sünkroonimine ühendab uusimad ja asjakohaseimad tulemused, nii et unikaalseid arvustusi võib olla rohkem. Kleepimisega import saab hoida valitud arvustused kuni selle piirini."
+
+msgid "1 Google review"
+msgid_plural "@count Google reviews"
+msgstr[0] "@count Google'i arvustus"
+msgstr[1] "@count Google'i arvustust"
+
+msgid "See all Google reviews"
+msgstr "Kõik Google'i arvustused"
+
+msgid "Last import: @time"
+msgstr "Viimane import: @time"
+
+msgid "Automatic refresh: @status"
+msgstr "Automaatne uuendus: @status"
+
+msgid "every @days days, via Google API cron"
+msgstr "iga @days päeva järel, Google API cron'i kaudu"
+
+msgid "off. Reviews change only after a new paste import or a manual edit."
+msgstr "väljas. Arvustused muutuvad ainult pärast uut kleepimist või käsitsi muutmist."
+
+msgid "Needed only for API sync. Example: ChIJ…. Find it with the <a href=\":link\">Place ID finder</a> (first specify the Google API key)."
+msgstr "Vajalik ainult API sünkroonimiseks. Näide: ChIJ…. Leia see <a href=\":link\">Place ID finder</a> abil (kõigepealt määra Google API võti)."
+
+msgid "Refresh every (days)"
+msgstr "Uuenda iga (päeva)"
+
+msgid "Used only for automatic API sync. Cron fetches new reviews after this many days, and only when a Google API key and Place ID are set. Paste import does not refresh on a schedule."
+msgstr "Kasutatakse ainult automaatseks API sünkroonimiseks. Cron toob uued arvustused pärast määratud päevade arvu ja ainult siis, kui Google API võti ja Place ID on määratud. Kleepimisega import ajakava järgi ei uuene."
+
+msgid "Stored reviews can be edited or translated afterwards on the <a href=\":list\">Google reviews</a> page. Repeat the import when the Google listing should be refreshed."
+msgstr "Salvestatud arvustusi saab hiljem muuta või tõlkida lehel <a href=\":list\">Google'i arvustused</a>. Korda importi, kui Google'i nimekirja on vaja uuendada."
+
+msgid "Imported reviews are stored as separate records. Open <a href=\":list\">Google reviews</a> to edit, hide, or translate a review."
+msgstr "Imporditud arvustused salvestatakse eraldi kirjetena. Ava <a href=\":list\">Google'i arvustused</a>, et arvustust muuta, peita või tõlkida."
+
+msgid "How to get a Google API key"
+msgstr "Kuidas saada Google API võti"
+
+msgid "Open <a href=\":console\" target=\"_blank\" rel=\"noopener noreferrer\">Google Cloud Console</a> and sign in with the Google account that should own the key."
+msgstr "Ava <a href=\":console\" target=\"_blank\" rel=\"noopener noreferrer\">Google Cloud Console</a> ja logi sisse Google'i kontoga, millele võti kuuluma peaks."
+
+msgid "Create a project or select an existing one."
+msgstr "Loo projekt või vali olemasolev."
+
+msgid "Enable billing for that project. Places API requests are not available without billing."
+msgstr "Luba selle projekti jaoks arveldus. Ilma arvelduseta Places API päringud ei tööta."
+
+msgid "Open the <a href=\":api\" target=\"_blank\" rel=\"noopener noreferrer\">Places API</a> page and click Enable."
+msgstr "Ava <a href=\":api\" target=\"_blank\" rel=\"noopener noreferrer\">Places API</a> leht ja vajuta Enable."
+
+msgid "Open <a href=\":credentials\" target=\"_blank\" rel=\"noopener noreferrer\">Credentials</a>, click Create credentials → API key, and copy the key."
+msgstr "Ava <a href=\":credentials\" target=\"_blank\" rel=\"noopener noreferrer\">Credentials</a>, vajuta Create credentials → API key ja kopeeri võti."
+
+msgid "Restrict the key to Places API. If the site server has a fixed IP, also restrict the key to that IP."
+msgstr "Piira võti ainult Places API-ga. Kui saidi serveril on püsiv IP, piira võti ka selle IP-ga."
+
+msgid "Paste the key into the field below, or put it in settings.php as <code>$settings['@key']</code>."
+msgstr "Kleebi võti allolevasse välja või kirjuta see settings.php faili kujul <code>$settings['@key']</code>."
+
+msgid "Current data"
+msgstr "Praegused andmed"
+
+msgid "Average rating: @rating"
+msgstr "Keskmine hinne: @rating"
+
+msgid "Total Google reviews: @count"
+msgstr "Google'i arvustusi kokku: @count"
+
+msgid "n/a"
+msgstr "puudub"
+
+msgid "never"
+msgstr "pole veel olnud"
+
+msgid "How to get review data"
+msgstr "Kuidas saada arvustuste andmed"
+
+msgid "A Google API key is not required. Copy the public data from Google Maps and paste it into the form."
+msgstr "Google API võtit pole vaja. Kopeeri avalikud andmed Google Mapsist ja kleebi need vormi."
+
+msgid "Open <a href=\":maps\" target=\"_blank\" rel=\"noopener noreferrer\">Google Maps</a> and search for the business by name and city."
+msgstr "Ava <a href=\":maps\" target=\"_blank\" rel=\"noopener noreferrer\">Google Maps</a> ja otsi ettevõtet nime ja linna järgi."
+
+msgid "Open the business card. Under the name, copy the average rating (for example 4.9) and the number of reviews."
+msgstr "Ava ettevõtte kaart. Kopeeri nime alt keskmine hinne (näiteks 4.9) ja arvustuste arv."
+
+msgid "Open the Reviews tab. Copy the page URL from the browser address bar."
+msgstr "Ava arvustuste vahekaart. Kopeeri lehe URL brauseri aadressiribalt."
+
+msgid "Choose up to 5 reviews that have text. For each one copy the author name, star rating, date, and full review text."
+msgstr "Vali kuni 5 tekstiga arvustust. Kopeeri igaühe autori nimi, tärnihinnang, kuupäev ja täistekst."
+
+msgid "Paste the values into the box below in the same shape as the example. Separate reviews with a line that contains only ---."
+msgstr "Kleebi väärtused allolevasse kasti samal kujul nagu näites. Eralda arvustused reaga, kus on ainult ---."
+
+msgid "Click Import pasted data. A new import replaces the reviews currently stored on the site."
+msgstr "Vajuta Impordi kleebitud andmed. Uus import asendab saidil praegu olevad arvustused."
+
+msgid "Date can be 2026-10-12 or 12.10.2026. If the date is omitted, paste order is kept. A Places API JSON response can also be pasted if you already have one."
+msgstr "Kuupäev võib olla 2026-10-12 või 12.10.2026. Kui kuupäeva pole, säilib kleepimise järjekord. Kui Places API JSON-vastus on juba olemas, saab kleepida ka selle."
+
+msgid "Example"
+msgstr "Näide"
+
+msgid "Pasted review data"
+msgstr "Kleebitud arvustuste andmed"
+
+msgid "Paste the copied reviews here, then click Import pasted data. A new import replaces the previously stored reviews."
+msgstr "Kleebi kopeeritud arvustused siia ja vajuta Impordi kleebitud andmed. Uus import asendab varem salvestatud arvustused."
+
+msgid "Import pasted data"
+msgstr "Impordi kleebitud andmed"
+
+msgid "Optional: automatic sync with Google API"
+msgstr "Valikuline: automaatne sünkroonimine Google API-ga"
+
+msgid "Use this only if this site has its own Places API key. Leave it empty when reviews are imported by paste."
+msgstr "Kasuta ainult siis, kui sellel saidil on oma Places API võti. Kui arvustused imporditakse kleepimisega, jäta väljad tühjaks."
+
+msgid "Average rating: @rating"
+msgstr "Keskmine hinne: @rating"
+
+msgid "Total Google reviews: @count"
+msgstr "Google'i arvustusi kokku: @count"
+
+msgid "n/a"
+msgstr "puudub"
+
+msgid "never"
+msgstr "pole veel olnud"
+
+msgid "Date can be 2026-10-12 or 12.10.2026. If the date is omitted, paste order is kept. A Places API JSON response can also be pasted if you already have one."
+msgstr "Kuupäev võib olla 2026-10-12 või 12.10.2026. Kui kuupäeva pole, säilib kleepimise järjekord. Kui Places API JSON-vastus on juba olemas, saab kleepida ka selle."
+
+msgid "Example"
+msgstr "Näide"
+
+msgid "Import failed: @message"
+msgstr "Import ebaõnnestus: @message"
+
+msgid "Imported @imported reviews (@deleted removed)."
+msgstr "Imporditud arvustusi: @imported (eemaldatud: @deleted)."
+
+msgid "Block link"
+msgstr "Ploki link"
+
+msgid "Show “all reviews” link"
+msgstr "Näita linki „kõik arvustused“"
+
+msgid "Custom reviews URL"
+msgstr "Kohandatud arvustuste URL"
+
+msgid "Optional. Paste the Google Maps reviews URL here if it was not included in the JSON."
+msgstr "Valikuline. Kleebi siia Google Mapsi arvustuste URL, kui seda polnud kleebitud andmetes."
+
+msgid "Link text"
+msgstr "Lingi tekst"
+
+msgid "How many reviews to keep"
+msgstr "Mitu arvustust hoida"
+
+msgid "Max reviews to store"
+msgstr "Maksimaalne arvustuste arv"
+
+msgid "Optional: automatic sync with Google API"
+msgstr "Valikuline: automaatne sünkroonimine Google API-ga"
+
+msgid "Use this only if this site has its own Places API key. Leave it empty when reviews are imported by paste."
+msgstr "Kasuta ainult siis, kui sellel saidil on oma Places API võti. Kui arvustused imporditakse kleepimisega, jäta väljad tühjaks."
+
+msgid "Google API key"
+msgstr "Google API võti"
+
+msgid "Google Place ID"
+msgstr "Google Place ID"
+
+msgid "Save and sync now"
+msgstr "Salvesta ja sünkrooni kohe"
+
+msgid "Save configuration"
+msgstr "Salvesta konfiguratsioon"
+
+msgid "Settings & import"
+msgstr "Seaded ja import"
+
+msgid "Paste Google reviews, optional API sync, and display settings."
+msgstr "Google'i arvustuste kleepimine, valikuline API sünkroonimine ja kuvamise seaded."

@@ -1,0 +1,39 @@
+google_reviews.settings:
+  path: '/admin/config/services/google-reviews'
+  defaults:
+    _form: '\Drupal\google_reviews\Form\SettingsForm'
+    _title: 'Google Reviews'
+  requirements:
+    _permission: 'administer google reviews'
+
+entity.google_review.collection:
+  path: '/admin/content/google-reviews'
+  defaults:
+    _entity_list: 'google_review'
+    _title: 'Google reviews'
+  requirements:
+    _permission: 'administer google reviews'
+
+entity.google_review.canonical:
+  path: '/admin/content/google-reviews/{google_review}'
+  defaults:
+    _entity_view: 'google_review.full'
+    _title_callback: '\Drupal\Core\Entity\Controller\EntityController::title'
+  requirements:
+    _entity_access: 'google_review.view'
+
+entity.google_review.edit_form:
+  path: '/admin/content/google-reviews/{google_review}/edit'
+  defaults:
+    _entity_form: 'google_review.edit'
+    _title: 'Edit Google review'
+  requirements:
+    _entity_access: 'google_review.update'
+
+entity.google_review.delete_form:
+  path: '/admin/content/google-reviews/{google_review}/delete'
+  defaults:
+    _entity_form: 'google_review.delete'
+    _title: 'Delete Google review'
+  requirements:
+    _entity_access: 'google_review.delete'

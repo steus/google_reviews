@@ -1,0 +1,203 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for Google Reviews.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function google_reviews_install(): void {
+  // Grant anonymous/authenticated view permission by default for the carousel.
+  user_role_grant_permissions('anonymous', ['view google reviews']);
+  user_role_grant_permissions('authenticated', ['view google reviews']);
+
+  if (\Drupal::moduleHandler()->moduleExists('content_translation')) {
+    /** @var \Drupal\content_translation\ContentTranslationManagerInterface $manager */
+    $manager = \Drupal::service('content_translation.manager');
+    $manager->setEnabled('google_review', 'google_review', TRUE);
+  }
+
+  \Drupal::moduleHandler()->loadInclude('google_reviews', 'module');
+  google_reviews_import_translations();
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function google_reviews_uninstall(): void {
+  \Drupal::state()->delete('google_reviews.last_sync');
+  \Drupal::state()->delete('google_reviews.summary');
+}
+
+/**
+ * Adds Schema.org settings defaults.
+ */
+function google_reviews_update_10001(): void {
+  $config = \Drupal::configFactory()->getEditable('google_reviews.settings');
+  if ($config->get('schema_enabled') === NULL) {
+    $config->set('schema_enabled', TRUE);
+  }
+  if ($config->get('schema_type') === NULL) {
+    $config->set('schema_type', 'LocalBusiness');
+  }
+  if ($config->get('schema_name') === NULL) {
+    $config->set('schema_name', '');
+  }
+  if ($config->get('schema_id') === NULL) {
+    $config->set('schema_id', '');
+  }
+  $config->save();
+}
+
+/**
+ * Stops review Schema.org markup.
+ *
+ * Google does not show stars for reviews a business publishes about itself,
+ * and this markup duplicated the company JSON-LD from the theme.
+ */
+function google_reviews_update_10002(): void {
+  \Drupal::configFactory()->getEditable('google_reviews.settings')
+    ->set('schema_enabled', FALSE)
+    ->save();
+}
+
+/**
+ * Imports carousel interface translations.
+ */
+function google_reviews_update_10003(): string {
+  \Drupal::moduleHandler()->loadInclude('google_reviews', 'module');
+  return google_reviews_import_translations();
+}
+
+/**
+ * Adds the setting that hides ratings without a comment.
+ */
+function google_reviews_update_10004(): void {
+  $config = \Drupal::configFactory()->getEditable('google_reviews.settings');
+  if ($config->get('only_with_comments') === NULL) {
+    $config->set('only_with_comments', FALSE)->save();
+  }
+}
+
+/**
+ * Imports translations for the comments-only display setting.
+ */
+function google_reviews_update_10005(): string {
+  \Drupal::moduleHandler()->loadInclude('google_reviews', 'module');
+  return google_reviews_import_translations();
+}
+
+/**
+ * Stores a larger merged Places sample and shows commented reviews by default.
+ */
+function google_reviews_update_10006(): void {
+  $config = \Drupal::configFactory()->getEditable('google_reviews.settings');
+  $max_reviews = (int) ($config->get('max_reviews') ?: 5);
+  if ($max_reviews <= 5) {
+    $config->set('max_reviews', 20);
+  }
+  $config->set('only_with_comments', TRUE);
+  $config->save();
+}
+
+/**
+ * Imports the average rating label for the reviews carousel.
+ */
+function google_reviews_update_10007(): string {
+  \Drupal::moduleHandler()->loadInclude('google_reviews', 'module');
+  return google_reviews_import_translations();
+}
+
+/**
+ * Stores the language Google returned for each review text.
+ */
+function google_reviews_update_10008(): void {
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  $fields = [
+    'original_language' => \Drupal\Core\Field\BaseFieldDefinition::create('string')
+      ->setLabel(t('Original language'))
+      ->setTranslatable(FALSE)
+      ->setSetting('max_length', 16),
+    'text_language' => \Drupal\Core\Field\BaseFieldDefinition::create('string')
+      ->setLabel(t('Text language'))
+      ->setTranslatable(TRUE)
+      ->setSetting('max_length', 16),
+    'translated' => \Drupal\Core\Field\BaseFieldDefinition::create('boolean')
+      ->setLabel(t('Translated by Google'))
+      ->setTranslatable(TRUE)
+      ->setDefaultValue(FALSE),
+  ];
+  foreach ($fields as $name => $definition) {
+    if ($manager->getFieldStorageDefinition($name, 'google_review') === NULL) {
+      $manager->installFieldStorageDefinition($name, 'google_review', 'google_reviews', $definition);
+    }
+  }
+}
+
+/**
+ * Imports the Google translation label for the reviews carousel.
+ */
+function google_reviews_update_10009(): string {
+  \Drupal::moduleHandler()->loadInclude('google_reviews', 'module');
+  return google_reviews_import_translations();
+}
+
+/**
+ * Makes the internal Google key optional and generated automatically.
+ */
+function google_reviews_update_10010(): void {
+  $update_manager = \Drupal::entityDefinitionUpdateManager();
+  $entity_type = \Drupal::entityTypeManager()->getDefinition('google_review');
+  $field_storage_definitions = \Drupal::service('entity_field.manager')->getFieldStorageDefinitions('google_review');
+  $update_manager->updateFieldableEntityType($entity_type, $field_storage_definitions);
+}
+
+/**
+ * Imports translations for paste import and optional API settings.
+ */
+function google_reviews_update_10011(): string {
+  \Drupal::moduleHandler()->loadInclude('google_reviews', 'module');
+  return google_reviews_import_translations();
+}
+
+/**
+ * Adds carousel rating display settings.
+ */
+function google_reviews_update_10012(): void {
+  $config = \Drupal::configFactory()->getEditable('google_reviews.settings');
+  $defaults = [
+    'show_average_rating' => TRUE,
+    'show_average_rating_stars' => TRUE,
+    'show_review_rating_stars' => TRUE,
+  ];
+  $changed = FALSE;
+  foreach ($defaults as $key => $value) {
+    if ($config->get($key) === NULL) {
+      $config->set($key, $value);
+      $changed = TRUE;
+    }
+  }
+  if ($changed) {
+    $config->save();
+  }
+}
+
+/**
+ * Imports translations for carousel rating display settings.
+ */
+function google_reviews_update_10013(): string {
+  \Drupal::moduleHandler()->loadInclude('google_reviews', 'module');
+  return google_reviews_import_translations();
+}
+
+/**
+ * Reimports interface translations from the module .po files.
+ */
+function google_reviews_update_10014(): string {
+  \Drupal::moduleHandler()->loadInclude('google_reviews', 'module');
+  return google_reviews_import_translations();
+}

@@ -1,0 +1,27 @@
+services:
+  logger.channel.google_reviews:
+    parent: logger.channel_base
+    arguments: ['google_reviews']
+
+  google_reviews.places_client:
+    class: Drupal\google_reviews\Service\GooglePlacesClient
+    arguments:
+      - '@http_client'
+      - '@config.factory'
+      - '@logger.channel.google_reviews'
+      - '@settings'
+
+  google_reviews.paste_parser:
+    class: Drupal\google_reviews\Service\GoogleReviewsPasteParser
+
+  google_reviews.sync:
+    class: Drupal\google_reviews\Service\GoogleReviewsSync
+    arguments:
+      - '@google_reviews.places_client'
+      - '@google_reviews.paste_parser'
+      - '@entity_type.manager'
+      - '@config.factory'
+      - '@state'
+      - '@language_manager'
+      - '@logger.channel.google_reviews'
+      - '@datetime.time'

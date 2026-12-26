@@ -1,0 +1,18 @@
+api_key: ''
+place_id: ''
+maps_url_or_cid: ''
+api_endpoint: 'https://maps.googleapis.com/maps/api/place/details/json'
+refresh_days: 60
+minimum_rating: 4
+max_reviews: 20
+only_with_comments: true
+show_average_rating: true
+show_average_rating_stars: true
+show_review_rating_stars: true
+show_reviews_link: true
+reviews_link_url: ''
+reviews_link_text: 'See all Google reviews'
+schema_enabled: false
+schema_type: LocalBusiness
+schema_name: ''
+schema_id: ''

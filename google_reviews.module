@@ -1,0 +1,215 @@
+<?php
+
+/**
+ * @file
+ * Google Reviews: import Place reviews into entities and display a carousel.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\EntityInterface;
+
+/**
+ * Implements hook_cron().
+ */
+function google_reviews_cron(): void {
+  /** @var \Drupal\google_reviews\Service\GoogleReviewsSync $sync */
+  $sync = \Drupal::service('google_reviews.sync');
+  if ($sync->isRefreshDue()) {
+    $sync->sync();
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function google_reviews_theme($existing, $type, $theme, $path): array {
+  return [
+    'google_reviews_carousel' => [
+      'variables' => [
+        'reviews' => [],
+        'rating' => NULL,
+        'user_ratings_total' => NULL,
+        'show_link' => FALSE,
+        'link_url' => '',
+        'link_text' => '',
+        'css_url' => '',
+        'show_average_rating' => TRUE,
+        'show_average_rating_stars' => TRUE,
+        'show_review_rating_stars' => TRUE,
+      ],
+      'template' => 'google-reviews-carousel',
+    ],
+  ];
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_insert() for google_review.
+ */
+function google_reviews_google_review_insert(EntityInterface $entity): void {
+  \Drupal::service('cache_tags.invalidator')->invalidateTags(['google_review_list']);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_update() for google_review.
+ */
+function google_reviews_google_review_update(EntityInterface $entity): void {
+  \Drupal::service('cache_tags.invalidator')->invalidateTags(['google_review_list']);
+}
+
+/**
+ * Implements hook_ENTITY_TYPE_delete() for google_review.
+ */
+function google_reviews_google_review_delete(EntityInterface $entity): void {
+  \Drupal::service('cache_tags.invalidator')->invalidateTags(['google_review_list']);
+}
+
+/**
+ * Implements hook_preprocess_HOOK() for google_reviews_carousel.
+ */
+function google_reviews_preprocess_google_reviews_carousel(array &$variables): void {
+  foreach ($variables['reviews'] as &$review) {
+    $rating = (float) ($review['rating'] ?? 0);
+    $full = (int) floor($rating);
+    $stars = [];
+    for ($i = 1; $i <= 5; $i++) {
+      $stars[] = $i <= $full ? 'full' : 'empty';
+    }
+    $review['stars'] = $stars;
+    $review['rating_label'] = number_format($rating, 1);
+    $time = (int) ($review['review_time'] ?? 0);
+    if ($time > 0) {
+      $formatter = \Drupal::service('date.formatter');
+      $review['date_published'] = $formatter->format($time, 'custom', 'Y-m-d');
+      $review['date_label'] = $formatter->format($time, 'custom', 'd.m.Y');
+    }
+    else {
+      $review['date_published'] = '';
+      $review['date_label'] = '';
+    }
+  }
+  unset($review);
+
+  $place_rating = isset($variables['rating']) ? (float) $variables['rating'] : 0.0;
+  if (!empty($variables['show_average_rating']) && $place_rating > 0) {
+    $variables['rating_label'] = number_format($place_rating, 1);
+    $variables['rating_stars'] = [];
+    for ($i = 1; $i <= 5; $i++) {
+      if ($place_rating >= $i) {
+        $variables['rating_stars'][] = 'full';
+      }
+      elseif ($place_rating >= $i - 0.5) {
+        $variables['rating_stars'][] = 'half';
+      }
+      else {
+        $variables['rating_stars'][] = 'empty';
+      }
+    }
+  }
+  else {
+    $variables['rating_label'] = '';
+    $variables['rating_stars'] = [];
+  }
+
+  if (!empty($variables['user_ratings_total'])) {
+    $variables['total_label'] = \Drupal::translation()->formatPlural(
+      (int) $variables['user_ratings_total'],
+      '1 Google review',
+      '@count Google reviews',
+    );
+  }
+  else {
+    $variables['total_label'] = '';
+  }
+}
+
+/**
+ * Imports interface translations from the module translations directory.
+ *
+ * Uses Drupal Locale to load the module .po files.
+ *
+ * @return string
+ *   Status message for install and update hooks.
+ */
+function google_reviews_import_translations(): string {
+  if (!\Drupal::moduleHandler()->moduleExists('locale')) {
+    return '';
+  }
+
+  $directory = DRUPAL_ROOT . '/' . \Drupal::service('extension.path.resolver')->getPath('module', 'google_reviews') . '/translations';
+  if (!is_dir($directory)) {
+    return '';
+  }
+
+  // Drupal 11.4 uses LOCALE_CUSTOMIZED; 11.5 moved the flag to LocaleDefaultOptions.
+  $customized = 1;
+  if (defined('\Drupal\locale\LocaleDefaultOptions::CUSTOMIZED')) {
+    $customized = \Drupal\locale\LocaleDefaultOptions::CUSTOMIZED;
+  }
+  elseif (defined('LOCALE_CUSTOMIZED')) {
+    $customized = LOCALE_CUSTOMIZED;
+  }
+
+  $options = [
+    'customized' => $customized,
+    'overwrite_options' => [
+      'not_customized' => TRUE,
+      'customized' => TRUE,
+    ],
+  ];
+
+  $imported = [];
+  foreach (glob($directory . '/google_reviews.*.po') ?: [] as $uri) {
+    $filename = basename($uri);
+    if (!preg_match('/^google_reviews\.([^.]+)\.po$/', $filename, $matches)) {
+      continue;
+    }
+    $langcode = $matches[1];
+    if (!\Drupal::languageManager()->getLanguage($langcode)) {
+      continue;
+    }
+
+    $file = (object) [
+      'filename' => $filename,
+      'uri' => $uri,
+      'langcode' => $langcode,
+    ];
+
+    try {
+      \Drupal\locale\Gettext::fileToDatabase($file, $options);
+      $imported[] = $langcode;
+    }
+    catch (\Exception $e) {
+      \Drupal::logger('google_reviews')->error('Failed to import @file: @message', [
+        '@file' => $filename,
+        '@message' => $e->getMessage(),
+      ]);
+    }
+  }
+
+  if ($imported) {
+    google_reviews_refresh_translations($imported);
+  }
+
+  return $imported ? 'Imported: ' . implode(', ', $imported) : '';
+}
+
+/**
+ * Refreshes locale caches after a translation import.
+ *
+ * @param string[] $langcodes
+ *   Language codes whose translations were updated.
+ */
+function google_reviews_refresh_translations(array $langcodes): void {
+  if (\Drupal::hasService('Drupal\locale\LocaleJs')) {
+    \Drupal::service('Drupal\locale\LocaleJs')->refreshTranslations($langcodes);
+  }
+  elseif (function_exists('_locale_refresh_translations')) {
+    _locale_refresh_translations($langcodes);
+  }
+
+  foreach ($langcodes as $langcode) {
+    \Drupal::cache()->delete('locale:' . $langcode);
+  }
+  \Drupal::service('string_translation')->reset();
+}

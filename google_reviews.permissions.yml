@@ -1,0 +1,7 @@
+administer google reviews:
+  title: 'Administer Google reviews'
+  restrict access: true
+
+view google reviews:
+  title: 'View Google reviews'
+  description: 'View published Google review entities (usually granted to anonymous).'

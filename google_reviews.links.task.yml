@@ -1,0 +1,10 @@
+entity.google_review.canonical:
+  route_name: entity.google_review.canonical
+  base_route: entity.google_review.canonical
+  title: 'View'
+
+entity.google_review.edit_form:
+  route_name: entity.google_review.edit_form
+  base_route: entity.google_review.canonical
+  title: 'Edit'
+  weight: 10

@@ -126,7 +126,6 @@ class GoogleReviewsCarouselBlock extends BlockBase implements ContainerFactoryPl
         continue;
       }
       $text = $entity->getReviewText();
-      $relative_time = (string) ($entity->get('relative_time')->value ?? '');
       if ($only_with_comments && trim($text) === '') {
         continue;
       }
@@ -138,7 +137,6 @@ class GoogleReviewsCarouselBlock extends BlockBase implements ContainerFactoryPl
         'rating' => $entity->getRating(),
         'text' => $text,
         'translated' => $entity->isTranslated(),
-        'relative_time' => $relative_time,
         'review_time' => $entity->getReviewTime(),
         'profile_photo_url' => (string) ($entity->get('profile_photo_url')->value ?? ''),
       ];

@@ -91,9 +91,6 @@
               {% if review.date_published %}
                 <time class="google-reviews-carousel__time" datetime="{{ review.date_published }}">{{ review.date_label }}</time>
               {% endif %}
-              {% if review.relative_time %}
-                <span class="google-reviews-carousel__time">{{ review.relative_time }}</span>
-              {% endif %}
             </footer>
           </article>
         {% endfor %}

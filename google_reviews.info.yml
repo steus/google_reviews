@@ -1,6 +1,6 @@
 name: 'Google Reviews'
 type: module
-description: '+++Imports Google Place reviews by paste or optional API sync, and displays them in a carousel block. Portable across projects.'
+description: 'Imports Google Place reviews by paste or optional API sync, and displays them in a carousel block. Portable across projects.'
 package: Custom
 core_version_requirement: ^10 || ^11
 configure: google_reviews.settings

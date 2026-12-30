@@ -12,9 +12,10 @@
   --gr-nav-gap: 0.75rem;
   position: relative;
   max-width: 40rem;
-  /* Room for nav buttons outside the text column. */
+  /* Room for nav buttons outside the text column.
+     Bottom space keeps the dots off the next section. */
   margin: 0 auto;
-  padding: 0 calc(var(--gr-nav-size) + var(--gr-nav-gap));
+  padding: 0 calc(var(--gr-nav-size) + var(--gr-nav-gap)) 2.5rem;
 }
 
 .google-reviews-carousel__meta {
@@ -292,7 +293,7 @@
   .google-reviews-carousel {
     --gr-nav-size: 2rem;
     --gr-nav-gap: 0.35rem;
-    padding: 0 calc(var(--gr-nav-size) + var(--gr-nav-gap));
+    padding: 0 calc(var(--gr-nav-size) + var(--gr-nav-gap)) 2rem;
   }
 }
 

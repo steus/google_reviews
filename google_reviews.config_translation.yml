@@ -1,0 +1,5 @@
+google_reviews.settings:
+  title: 'Google Reviews settings'
+  base_route_name: google_reviews.settings
+  names:
+    - google_reviews.settings

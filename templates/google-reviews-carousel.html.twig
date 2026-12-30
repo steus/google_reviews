@@ -27,7 +27,8 @@
     {% if rating_label or total_label or show_link %}
       <div class="google-reviews-carousel__meta">
         {% if show_average_rating and rating_label %}
-          <div class="google-reviews-carousel__summary" aria-label="{{ 'Average rating @rating out of 5'|t({'@rating': rating_label}) }}">
+          {# Rating as visible-to-AT text: a generic div must not carry aria-label. #}
+          <div class="google-reviews-carousel__summary">
             {% if show_average_rating_stars %}
               <span class="google-reviews-carousel__stars google-reviews-carousel__stars--summary" aria-hidden="true">
                 {% for star in rating_stars %}
@@ -35,7 +36,8 @@
                 {% endfor %}
               </span>
             {% endif %}
-            <span class="google-reviews-carousel__rating">{{ '@rating out of 5'|t({'@rating': rating_label}) }}</span>
+            <span class="visually-hidden">{{ 'Average rating @rating out of 5'|t({'@rating': rating_label}) }}</span>
+            <span class="google-reviews-carousel__rating" aria-hidden="true">{{ '@rating out of 5'|t({'@rating': rating_label}) }}</span>
           </div>
         {% endif %}
         {% if total_label %}

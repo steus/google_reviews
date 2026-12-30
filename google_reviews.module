@@ -124,6 +124,21 @@ function google_reviews_preprocess_google_reviews_carousel(array &$variables): v
 }
 
 /**
+ * Implements hook_locale_translation_projects_alter().
+ *
+ * Composer may install the module in modules/custom or modules/custom_common.
+ * Locale needs the real translations directory for the current site.
+ */
+function google_reviews_locale_translation_projects_alter(array &$projects): void {
+  if (!isset($projects['google_reviews'])) {
+    return;
+  }
+
+  $path = \Drupal::service('extension.list.module')->getPath('google_reviews');
+  $projects['google_reviews']['info']['interface translation server pattern'] = $path . '/translations/google_reviews.%language.po';
+}
+
+/**
  * Imports interface translations from the module translations directory.
  *
  * Uses Drupal Locale to load the module .po files.

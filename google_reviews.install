@@ -201,3 +201,13 @@ function google_reviews_update_10014(): string {
   \Drupal::moduleHandler()->loadInclude('google_reviews', 'module');
   return google_reviews_import_translations();
 }
+
+/**
+ * Rebuilds the Locale project list so translations use the install path.
+ */
+function google_reviews_update_10015(): void {
+  if (\Drupal::hasService(\Drupal\locale\LocaleProjectRepository::class)) {
+    \Drupal::service(\Drupal\locale\LocaleProjectRepository::class)->deleteAll();
+    \Drupal::service(\Drupal\locale\LocaleProjectRepository::class)->buildProjects();
+  }
+}

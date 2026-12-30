@@ -5,7 +5,6 @@ package: Custom
 core_version_requirement: ^10 || ^11
 configure: google_reviews.settings
 'interface translation project': google_reviews
-'interface translation server pattern': modules/custom/google_reviews/translations/google_reviews.%language.po
 dependencies:
   - drupal:block
   - drupal:content_translation

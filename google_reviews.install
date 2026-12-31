@@ -211,3 +211,21 @@ function google_reviews_update_10015(): void {
     \Drupal::service(\Drupal\locale\LocaleProjectRepository::class)->buildProjects();
   }
 }
+
+/**
+ * Adds the setting that hides relative review time.
+ */
+function google_reviews_update_10016(): void {
+  $config = \Drupal::configFactory()->getEditable('google_reviews.settings');
+  if ($config->get('hide_relative_time') === NULL) {
+    $config->set('hide_relative_time', FALSE)->save();
+  }
+}
+
+/**
+ * Imports translations for the absolute-date display setting.
+ */
+function google_reviews_update_10017(): string {
+  \Drupal::moduleHandler()->loadInclude('google_reviews', 'module');
+  return google_reviews_import_translations();
+}

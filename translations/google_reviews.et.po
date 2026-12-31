@@ -66,6 +66,12 @@ msgstr "Näita ainult kommentaariga arvustusi"
 msgid "Hide star ratings that have no review text."
 msgstr "Peida tärnihinnangud, millel puudub arvustuse tekst."
 
+msgid "Show only absolute dates"
+msgstr "Näita ainult absoluutseid kuupäevi"
+
+msgid "Hide relative time such as “2 months ago”. Each review keeps the calendar date."
+msgstr "Peida suhteline aeg, näiteks „2 kuud tagasi“. Iga arvustuse juurde jääb kalendrikuupäev."
+
 msgid "Google Place Details returns at most 5 reviews per request. Sync merges newest and most relevant results, which can yield more unique reviews. Paste import can keep the reviews you choose, up to this limit."
 msgstr "Google Place Details tagastab kuni 5 arvustust päringu kohta. Sünkroonimine ühendab uusimad ja asjakohaseimad tulemused, nii et unikaalseid arvustusi võib olla rohkem. Kleepimisega import saab hoida valitud arvustused kuni selle piirini."
 

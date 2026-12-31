@@ -37,6 +37,7 @@ function google_reviews_theme($existing, $type, $theme, $path): array {
         'show_average_rating' => TRUE,
         'show_average_rating_stars' => TRUE,
         'show_review_rating_stars' => TRUE,
+        'hide_relative_time' => FALSE,
       ],
       'template' => 'google-reviews-carousel',
     ],

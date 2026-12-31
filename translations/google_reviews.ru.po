@@ -66,6 +66,12 @@ msgstr "Показывать только отзывы с комментария
 msgid "Hide star ratings that have no review text."
 msgstr "Оценки без текста отзыва не показывать."
 
+msgid "Show only absolute dates"
+msgstr "Показывать только абсолютные даты"
+
+msgid "Hide relative time such as “2 months ago”. Each review keeps the calendar date."
+msgstr "Скрывать относительное время вроде «2 месяца назад». У каждого отзыва остаётся календарная дата."
+
 msgid "1 Google review"
 msgid_plural "@count Google reviews"
 msgstr[0] "@count отзыв в Google"

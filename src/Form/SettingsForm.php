@@ -181,6 +181,12 @@ class SettingsForm extends ConfigFormBase {
       '#default_value' => $config->get('show_review_rating_stars') ?? TRUE,
       '#description' => $this->t('Show star icons for each review in the carousel.'),
     ];
+    $form['display']['hide_relative_time'] = [
+      '#type' => 'checkbox',
+      '#title' => $this->t('Show only absolute dates'),
+      '#default_value' => (bool) $config->get('hide_relative_time'),
+      '#description' => $this->t('Hide relative time such as “2 months ago”. Each review keeps the calendar date.'),
+    ];
     $form['display']['only_with_comments'] = [
       '#type' => 'checkbox',
       '#title' => $this->t('Show only reviews with comments'),
@@ -377,6 +383,7 @@ class SettingsForm extends ConfigFormBase {
       ->set('show_average_rating', (bool) $form_state->getValue('show_average_rating'))
       ->set('show_average_rating_stars', (bool) $form_state->getValue('show_average_rating_stars'))
       ->set('show_review_rating_stars', (bool) $form_state->getValue('show_review_rating_stars'))
+      ->set('hide_relative_time', (bool) $form_state->getValue('hide_relative_time'))
       ->set('show_reviews_link', (bool) $form_state->getValue('show_reviews_link'))
       ->set('reviews_link_url', trim((string) $form_state->getValue('reviews_link_url')))
       ->set('reviews_link_text', trim((string) $form_state->getValue('reviews_link_text')))

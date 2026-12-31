@@ -192,6 +192,7 @@ class GoogleReviewsCarouselBlock extends BlockBase implements ContainerFactoryPl
       '#show_average_rating' => $config->get('show_average_rating') ?? TRUE,
       '#show_average_rating_stars' => $config->get('show_average_rating_stars') ?? TRUE,
       '#show_review_rating_stars' => $config->get('show_review_rating_stars') ?? TRUE,
+      '#hide_relative_time' => (bool) $config->get('hide_relative_time'),
       '#attached' => [
         'library' => ['google_reviews/carousel_loader'],
         'drupalSettings' => [
